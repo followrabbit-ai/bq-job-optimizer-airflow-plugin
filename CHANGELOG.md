@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.2.0] - 2026-11-25
+## [1.2.0] - 2026-12-04
 
 ### Added
 - **Airflow 3 support.** The same package now supports Airflow 3.1 – 3.4 next to Airflow 2.9 – 2.11,
@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - On Airflow 3, a missing `rabbit_bq_optimizer_config` variable raised an error the plugin did not
   catch, so the BigQuery task failed instead of running unoptimized. Any error while loading the
   configuration now falls back to the original job.
+- The source distribution on PyPI can be installed: it now includes the README that
+  `setup.py` reads. Installs from the wheel were not affected.
 
 ### Changed
 - The source folder is renamed from `bq-job-optimizer-airflow-2` to `bq-job-optimizer-airflow`. The
