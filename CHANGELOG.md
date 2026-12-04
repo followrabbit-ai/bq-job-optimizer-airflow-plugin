@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The source folder is renamed from `bq-job-optimizer-airflow-2` to `bq-job-optimizer-airflow`. The
   PyPI package name and the module name are unchanged; only "copy into `plugins/`" installs that
   reference the folder path need the new path.
+- Python 3.9 or newer is required (was 3.8, which was never tested and is end-of-life). PyPI now
+  lists the supported Python versions, 3.9 – 3.13.
 
 ## [1.1.6] - 2026-11-25
 

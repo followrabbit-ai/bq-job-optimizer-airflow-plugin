@@ -18,7 +18,7 @@ One package supports Airflow 2 and Airflow 3. CI runs the unit tests and an end-
 
 | Airflow | Python | `apache-airflow-providers-google` tested |
 | --- | --- | --- |
-| 2.9, 2.10, 2.11 | 3.9 – 3.12 | 10.17, 12.0, 20.0 |
+| 2.9, 2.10, 2.11 | 3.9 – 3.12 (Airflow 2.11 needs 3.10+) | 10.17, 12.0, 20.0 |
 | 3.1, 3.2, 3.3, 3.4 | 3.10 – 3.13 (Airflow 3.4 needs 3.11+) | 20.0 – 22.8 |
 
 The plugin behaves the same on both major versions; installation and configuration do not differ. Airflow 3.0 is not supported: see [Airflow 3 notes](#airflow-3-notes).
@@ -170,7 +170,7 @@ airflow variables set rabbit_bq_optimizer_config '{
 A setup script `setup_local_test.sh` is provided in the root directory to help you spin up a local Airflow environment for testing.
 
 **Prerequisites:**
-- Python 3.8-3.12 (Airflow 2.9.1 requirement; the script will automatically detect and use a compatible version)
+- Python 3.9-3.12 (Airflow 2.9.1 requirement; the script will automatically detect and use a compatible version)
 - `pip`
 
 **Steps:**

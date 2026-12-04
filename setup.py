@@ -15,12 +15,17 @@ setup(
     long_description_content_type="text/markdown",
     url="https://github.com/followrabbit-ai/bq-job-optimizer-airflow-plugin",
     classifiers=[
-        "Programming Language :: Python :: 3",
+        "Framework :: Apache Airflow",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
         "License :: OSI Approved :: Apache Software License",
         "Operating System :: OS Independent",
-        "Framework :: Apache Airflow",
     ],
-    python_requires=">=3.8",
+    python_requires=">=3.9",
     entry_points={
         "airflow.plugins": [
             "rabbit_bq_job_optimizer_plugin = "
