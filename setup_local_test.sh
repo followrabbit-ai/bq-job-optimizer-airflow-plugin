@@ -57,15 +57,15 @@ mkdir -p "$DAGS_DIR"
 # Create virtual environment if it doesn't exist
 if [ ! -d "venv" ]; then
     echo "Creating virtual environment..."
-    # Airflow 2.9.1 requires Python 3.8-3.12
-    # Try to use python3.12, python3.11, python3.10, python3.9, or python3.8
+    # Airflow 2.9.1 requires Python 3.8-3.12; the plugin requires 3.9+
+    # Try to use python3.12, python3.11, python3.10, or python3.9
     PYTHON_CMD=""
-    for py in python3.12 python3.11 python3.10 python3.9 python3.8 python3; do
+    for py in python3.12 python3.11 python3.10 python3.9 python3; do
         if command -v $py >/dev/null 2>&1; then
             PYTHON_VERSION=$($py --version 2>&1 | grep -oE '[0-9]+\.[0-9]+' | head -1)
             MAJOR=$(echo $PYTHON_VERSION | cut -d. -f1)
             MINOR=$(echo $PYTHON_VERSION | cut -d. -f2)
-            if [ "$MAJOR" -eq 3 ] && [ "$MINOR" -ge 8 ] && [ "$MINOR" -le 12 ]; then
+            if [ "$MAJOR" -eq 3 ] && [ "$MINOR" -ge 9 ] && [ "$MINOR" -le 12 ]; then
                 PYTHON_CMD=$py
                 echo "Using $PYTHON_CMD (version $PYTHON_VERSION)"
                 break
@@ -74,8 +74,8 @@ if [ ! -d "venv" ]; then
     done
 
     if [ -z "$PYTHON_CMD" ]; then
-        echo "ERROR: No compatible Python version found (requires Python 3.8-3.12)"
-        echo "Please install Python 3.8-3.12 and try again"
+        echo "ERROR: No compatible Python version found (requires Python 3.9-3.12)"
+        echo "Please install Python 3.9-3.12 and try again"
         exit 1
     fi
 
@@ -93,7 +93,7 @@ CONSTRAINT_URL="https://raw.githubusercontent.com/apache/airflow/constraints-${A
 
 echo "Using constraint file: $CONSTRAINT_URL"
 pip install "apache-airflow==${AIRFLOW_VERSION}" --constraint "${CONSTRAINT_URL}"
-pip install -r bq-job-optimizer-airflow-2/test_requirements.txt --constraint "${CONSTRAINT_URL}"
+pip install -r bq-job-optimizer-airflow/test_requirements.txt --constraint "${CONSTRAINT_URL}"
 pip install --constraint "${CONSTRAINT_URL}" \
     google-auth-httplib2 \
     google-api-python-client \
@@ -121,9 +121,9 @@ fi
 
 # Deploy test DAG (plugin loads via pip install -e . entry point)
 # For copy-paste testing instead, comment out `pip install -e .` above and run:
-#   cp bq-job-optimizer-airflow-2/rabbit_bq_optimizer_plugin.py "$PLUGIN_DIR/"
+#   cp bq-job-optimizer-airflow/rabbit_bq_optimizer_plugin.py "$PLUGIN_DIR/"
 echo "Deploying test DAG..."
-cp bq-job-optimizer-airflow-2/test_dag.py "$DAGS_DIR/"
+cp bq-job-optimizer-airflow/test_dag.py "$DAGS_DIR/"
 
 # Setup configuration
 echo "Configuring Airflow..."
