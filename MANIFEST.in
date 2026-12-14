@@ -1,0 +1,2 @@
+# setup.py reads this file for long_description, so the sdist must ship it.
+include bq-job-optimizer-airflow/README.md
